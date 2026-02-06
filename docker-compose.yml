@@ -2,7 +2,8 @@ services:
   graphdb:
     image: ontotext/graphdb:11.1.0
     container_name: graphdb
-    network_mode: host
+    ports:
+      - 7200:7200
     environment:
       - GDB_HEAP_SIZE=2G
       - GDB_MIN_MEM=1G
@@ -13,7 +14,8 @@ services:
   refine:
     image: ontotext/refine:1.2.2
     container_name: refine
-    network_mode: host
+    ports:
+      - 7333:7333
     environment:
       - REFINE_HOST=0.0.0.0
       - REFINE_PORT=7333
